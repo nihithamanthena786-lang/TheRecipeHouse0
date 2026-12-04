@@ -33,7 +33,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: WebContent
+          path: RecipeHouse/WebContent
 
       - name: Deploy
         id: deployment
