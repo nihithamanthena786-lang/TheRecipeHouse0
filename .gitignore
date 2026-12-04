@@ -1,0 +1,26 @@
+
+# Compiled Java files
+*.class
+WebContent/WEB-INF/classes/
+
+# Logs
+*.log
+
+# IDE files
+.metadata/
+.project
+.classpath
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
