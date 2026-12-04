@@ -1,15 +1,29 @@
-// Shows "Logout (Name)" in the navbar when a user is logged in.
-// It asks the WhoAmIServlet: the reply is the user's name, or empty text if nobody is logged in.
+
+// Check whether a user is logged in.
 var loginLink = document.getElementById('loginLink');
 
 if (loginLink) {
-  fetch('whoami')
-    .then(function (response) { return response.text(); })
-    .then(function (name) {
-      if (name !== '') {
-        loginLink.textContent = 'Logout (' + name + ')';
-        loginLink.href = 'logout';
-      }
-    })
-    .catch(function () { /* server not reachable: keep the Login link */ });
+    fetch('whoami')
+        .then(function (response) {
+            // GitHub Pages cannot run the WhoAmIServlet.
+            if (!response.ok) {
+                return '';
+            }
+            return response.text();
+        })
+        .then(function (name) {
+            name = name.trim();
+
+            if (name !== '' && name.length < 100 && !name.includes('<')) {
+                loginLink.textContent = 'Logout (' + name + ')';
+                loginLink.href = 'logout';
+            } else {
+                loginLink.textContent = 'Login';
+                loginLink.href = 'login';
+            }
+        })
+        .catch(function () {
+            loginLink.textContent = 'Login';
+            loginLink.href = 'login';
+        });
 }
